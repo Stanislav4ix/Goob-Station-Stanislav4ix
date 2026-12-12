@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: startingGear
+  id: OrderHunterGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitChaplain
+    outerClothing: ClothingOuterCoatJensen
+    head: ClothingHeadHatWideBrimmed
+    neck: ClothingNeckCrucifixSilver
+    gloves: ClothingHandsGlovesLeather
+    shoes: ClothingShoesBootsJack
+    ears: ClothingHeadsetAltFreelancer
+    back: ClothingBackpackDuffel
+    belt: OrderHunterQuiver
+    pocket1: OrderHunterAshGrenade
+    pocket2: OrderHunterBola
+  inhand:
+  - OrderHunterCrossbow
+  storage:
+    back:
+    - WeaponShotgunDoubleBarreled
+    - BoxLethalshot
+    - OrderHunterAshGrenade
+    - OrderHunterBola
+
+- type: randomHumanoidSettings
+  id: OrderHunter
+  speciesBlacklist:
+  - Yowie
+  - Plasmaman
+  - Diona
+  - Vox
+  components:
+  - type: Loadout
+    prototypes: [ OrderHunterGear ]
+    roleLoadout: [ RoleSurvivalStandard ]
+
+- type: entity
+  parent: BaseCharacterPod
+  id: CharacterPodOrderHunter
+  suffix: Order Hunter
+  components:
+  - type: GhostRole
+    name: ghost-role-information-order-hunter-name
+    description: ghost-role-information-order-hunter-description
+    rules: ghost-role-information-freeagent-rules
+    mindRoles:
+    - MindRoleGhostRoleFreeAgent
+    raffle:
+      settings: default
+  - type: CharacterPod
+    settings: OrderHunter

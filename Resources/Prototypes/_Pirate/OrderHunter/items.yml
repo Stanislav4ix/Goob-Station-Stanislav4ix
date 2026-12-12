@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: CrossbowImprovised
+  id: OrderHunterCrossbow
+  components:
+  - type: Item
+    size: Large
+  - type: Contraband
+    severity: Restricted
+
+- type: entity
+  parent: CrossbowBolt
+  id: OrderHunterStake
+  components:
+  - type: Sprite
+    layers:
+    - state: tail
+      color: gray
+    - state: rod
+      color: "#5c4a3a"
+    - state: tip
+      color: silver
+    - state: solution1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  # Holy only lands on damage containers that list it in supportedTypes.
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 25
+        Holy: 30
+
+- type: entity
+  parent: ClothingBeltQuiverMagicCrossbow
+  id: OrderHunterQuiver
+  components:
+  - type: StorageFill
+    contents:
+    - id: OrderHunterStake
+      amount: 8
+
+- type: entity
+  parent: GrenadeIncendiary
+  id: OrderHunterAshGrenade
+  components:
+  - type: Contraband
+    severity: Restricted
+
+- type: entity
+  parent: Bola
+  id: OrderHunterBola
+  components:
+  - type: Ensnaring
+    freeTime: 2.0
+    breakoutTime: 6
+    walkSpeed: 0.4
+    sprintSpeed: 0.4
+    staminaDamage: 0
+    canThrowTrigger: true
+    canMoveBreakout: true
+    maxEnsnares: 1
