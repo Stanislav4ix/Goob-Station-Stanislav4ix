@@ -1,0 +1,130 @@
+# Deadlock values are converted at 1 damage = 0.25 damage and 1 meter = 0.7 tiles.
+# Durations, cooldowns, charges and percentages are unchanged.
+- type: entity
+  parent: BaseMobHero
+  id: MobHeroVenator
+  name: Venator
+  description: A monster hunter with a repeater in hand and blessed stakes in reserve.
+  suffix: Hero
+  components:
+  - type: ActionGrant
+    actions:
+    - ActionHeroVenatorGrenade
+    - ActionHeroVenatorBlast
+    - ActionHeroVenatorTrap
+    - ActionHeroVenatorStakes
+    - ActionHeroUpgrades
+  # Upgrade costs follow Deadlock: 1, 2 and 5 points.
+  - type: HeroUpgrades
+    abilities:
+    - action: ActionHeroVenatorGrenade
+      tiers:
+      - cost: 1
+        description: hero-venator-grenade-t1
+        effects:
+        - !type:HeroUseDelayUpgrade
+          reduction: 5
+      - cost: 2
+        description: hero-venator-grenade-t2
+        effects:
+        - !type:HeroGrenadeUpgrade
+          radius: 1.05
+          burnDuration: 1
+      - cost: 5
+        description: hero-venator-grenade-t3
+        effects:
+        - !type:HeroGrenadeUpgrade
+          healingModifier: -0.2
+    - action: ActionHeroVenatorBlast
+      tiers:
+      - cost: 1
+        description: hero-venator-blast-t1
+        effects:
+        - !type:HeroBlastUpgrade
+          damage:
+            types:
+              Piercing: 6.25
+      - cost: 2
+        description: hero-venator-blast-t2
+        effects:
+        - !type:HeroUseDelayUpgrade
+          reduction: 10
+        - !type:HeroBlastUpgrade
+          wallStun: 0.4
+      - cost: 5
+        description: hero-venator-blast-t3
+        effects:
+        - !type:HeroBlastUpgrade
+          blessedMeleeDamage:
+            types:
+              Piercing: 23.75
+          blessedMeleeExecuteThreshold: 0.08
+    - action: ActionHeroVenatorTrap
+      tiers:
+      - cost: 1
+        description: hero-venator-trap-t1
+        effects:
+        - !type:HeroActionComponentsUpgrade
+          components:
+          - type: AutoRecharge
+            rechargeDuration: 17
+      - cost: 2
+        description: hero-venator-trap-t2
+        effects:
+        - !type:HeroTrapUpgrade
+          rootDuration: 1
+      - cost: 5
+        description: hero-venator-trap-t3
+        effects:
+        - !type:HeroChargesUpgrade
+          charges: 1
+        - !type:HeroTrapUpgrade
+          revealedDamageMultiplier: 1.3
+    - action: ActionHeroVenatorStakes
+      tiers:
+      - cost: 1
+        description: hero-venator-stakes-t1
+        effects:
+        # +1.2 m/s on top of roughly 6.8 m/s base speed.
+        - !type:HeroStanceUpgrade
+          speedModifier: 1.18
+      - cost: 2
+        description: hero-venator-stakes-t2
+        effects:
+        - !type:HeroUseDelayUpgrade
+          reduction: 15
+        - !type:HeroStanceUpgrade
+          blessedDamage:
+            types:
+              Piercing: 16.25
+      - cost: 5
+        description: hero-venator-stakes-t3
+        effects:
+        - !type:HeroStanceUpgrade
+          allBlessed: true
+  - type: OrganChipsOnSpawn
+    chips:
+    - SkillChipSMG
+    - SkillChipSniper
+  - type: Loadout
+    prototypes: [ HeroVenatorGear ]
+  - type: GhostRole
+    name: ghost-role-information-hero-venator-name
+    description: ghost-role-information-hero-venator-description
+    rules: ghost-role-information-hero-rules
+    raffle:
+      settings: default
+    mindRoles:
+    - MindRoleGhostRoleFreeAgent
+
+- type: startingGear
+  id: HeroVenatorGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    head: ClothingHeadHatHeroVenator
+    outerClothing: ClothingOuterCoatHeroVenator
+    gloves: ClothingHandsGlovesColorBlack
+    shoes: ClothingShoesBootsLaceup
+    back: ClothingBackpackSatchelLeather
+  inhand:
+  - WeaponHeroVenatorRepeater

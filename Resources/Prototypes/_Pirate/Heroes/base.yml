@@ -1,0 +1,29 @@
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: BaseMobHero
+  components:
+  - type: Hero
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+  - type: GhostTakeoverAvailable
+
+- type: entity
+  parent: StatusEffectSlowdown
+  id: StatusEffectHeroRooted
+  name: rooted
+
+- type: entity
+  parent: BaseAction
+  id: ActionHeroUpgrades
+  name: Ability upgrades
+  description: Spend points earned for kills on ability upgrades.
+  components:
+  - type: Action
+    icon:
+      sprite: _Pirate/Heroes/actions.rsi
+      state: upgrades
+    itemIconStyle: NoItem
+    priority: 0
+  - type: InstantAction
+    event: !type:HeroOpenUpgradesActionEvent

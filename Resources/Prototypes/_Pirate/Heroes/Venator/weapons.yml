@@ -1,0 +1,115 @@
+- type: entity
+  parent: BaseItem
+  id: WeaponHeroVenatorRepeater
+  name: hunter's repeater
+  description: Never runs out of magazines, as long as there is time to change them.
+  components:
+  - type: WeaponClass
+    class: SMG
+  - type: Sprite
+    sprite: _Pirate/Heroes/Venator/repeater.rsi
+    state: icon
+  - type: Item
+    sprite: _Pirate/Heroes/Venator/repeater.rsi
+    size: Large
+  - type: Clothing
+    sprite: _Pirate/Heroes/Venator/repeater.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: Gun
+    fireRate: 7.94
+    minAngle: 1
+    maxAngle: 8
+    angleIncrease: 1
+    angleDecay: 16
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/smg.ogg
+  - type: AmmoCounter
+  - type: BasicEntityAmmoProvider
+    proto: BulletHeroVenatorRepeater
+    capacity: 33
+  - type: HeroReload
+    delay: 2.8
+    startSound:
+      path: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
+    endSound:
+      path: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
+
+- type: entity
+  parent: BaseBullet
+  categories: [ HideSpawnMenu ]
+  id: BulletHeroVenatorRepeater
+  name: bullet
+  components:
+  - type: Ammo
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 2
+  - type: HeroProjectile
+
+- type: entity
+  parent: BaseItem
+  categories: [ HideSpawnMenu ]
+  id: WeaponHeroVenatorStakeLauncher
+  name: stake crossbow
+  description: Three stakes, three chances.
+  components:
+  - type: WeaponClass
+    class: Sniper
+  - type: Sprite
+    sprite: _Pirate/Heroes/Venator/crossbow.rsi
+    state: icon
+  - type: Item
+    sprite: _Pirate/Heroes/Venator/crossbow.rsi
+    size: Huge
+  - type: Unremoveable
+  - type: Gun
+    # Also sets the delay before the first shot after drawing the weapon.
+    fireRate: 1.25
+    projectileSpeed: 60
+    minAngle: 0
+    maxAngle: 0
+    angleIncrease: 0
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/harpoon.ogg
+  - type: AmmoCounter
+  - type: BasicEntityAmmoProvider
+    proto: BulletHeroVenatorStake
+    capacity: 3
+  - type: HeroStakeLauncher
+
+- type: entity
+  parent: BaseBullet
+  categories: [ HideSpawnMenu ]
+  id: BulletHeroVenatorStake
+  name: stake
+  components:
+  - type: Ammo
+    muzzleFlash: null
+  - type: Sprite
+    sprite: _Pirate/Heroes/Venator/stake.rsi
+    layers:
+    - state: stake
+  - type: Projectile
+    penetrate: true
+    noPenetrateMask:
+    - Impassable
+    - MidImpassable
+    damage:
+      types:
+        Piercing: 30
+  - type: HeroProjectile
+  - type: HeroStake
+    blessedDamage:
+      types:
+        Piercing: 23.75
+    executeThreshold: 0.08

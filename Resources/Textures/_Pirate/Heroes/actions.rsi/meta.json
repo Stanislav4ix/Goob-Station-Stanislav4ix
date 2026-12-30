@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original sprites drawn with Claude (AI) for the Pirate hero system",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "grenade"
+    },
+    {
+      "name": "blast"
+    },
+    {
+      "name": "trap"
+    },
+    {
+      "name": "stakes"
+    },
+    {
+      "name": "upgrades"
+    }
+  ]
+}

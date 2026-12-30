@@ -1,0 +1,105 @@
+- type: entity
+  parent: BaseAction
+  id: ActionHeroVenatorGrenade
+  name: Consecrated Grenade
+  description: Lob a bouncing grenade. Enemies it ignites scorch everyone on their side nearby and heal slower.
+  components:
+  - type: Action
+    icon:
+      sprite: _Pirate/Heroes/actions.rsi
+      state: grenade
+    itemIconStyle: BigAction
+    useDelay: 25
+    priority: -4
+    sound:
+      path: /Audio/Weapons/Guns/Gunshots/grenade_launcher.ogg
+  - type: TargetAction
+    range: 0
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:HeroThrowActionEvent
+      proto: HeroVenatorGrenade
+      speed: 12
+      maxDistance: 8
+      blockedByStance: true
+
+- type: entity
+  parent: BaseAction
+  id: ActionHeroVenatorBlast
+  name: Point-Blank Blast
+  description: Fire a shotgun blast that hurls enemies back. Hitting a wall stuns and hurts them more.
+  components:
+  - type: Action
+    icon:
+      sprite: _Pirate/Heroes/actions.rsi
+      state: blast
+    itemIconStyle: BigAction
+    useDelay: 20
+    priority: -3
+    sound:
+      path: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
+  - type: TargetAction
+    range: 0
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:HeroBlastActionEvent
+      damage:
+        types:
+          Piercing: 15
+      wallDamage:
+        types:
+          Blunt: 7.5
+      range: 7
+      arc: 60
+      pushDistance: 4.9
+      wallStun: 0.6
+      wallSound:
+        path: /Audio/Effects/metal_slam1.ogg
+
+- type: entity
+  parent: BaseAction
+  id: ActionHeroVenatorTrap
+  name: Hexed Trap
+  description: Kick out a trap that wounds, roots and reveals the first enemy to come close.
+  components:
+  - type: Action
+    icon:
+      sprite: _Pirate/Heroes/actions.rsi
+      state: trap
+    itemIconStyle: BigAction
+    useDelay: 8
+    priority: -2
+    sound:
+      path: /Audio/Effects/metal_scrape1.ogg
+  - type: LimitedCharges
+    maxCharges: 2
+  - type: AutoRecharge
+    rechargeDuration: 28
+  - type: TargetAction
+    range: 0
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:HeroThrowActionEvent
+      proto: HeroVenatorTrap
+      speed: 12
+      maxDistance: 4
+
+- type: entity
+  parent: BaseAction
+  id: ActionHeroVenatorStakes
+  name: Three Stakes
+  description: Draw a crossbow with three piercing stakes. The last one is blessed and finishes off the dying.
+  components:
+  - type: Action
+    icon:
+      sprite: _Pirate/Heroes/actions.rsi
+      state: stakes
+    itemIconStyle: BigAction
+    useDelay: 160
+    priority: -1
+    sound:
+      path: /Audio/Effects/holy.ogg
+  - type: InstantAction
+    event: !type:HeroStanceActionEvent
+      launcher: WeaponHeroVenatorStakeLauncher
+      duration: 15

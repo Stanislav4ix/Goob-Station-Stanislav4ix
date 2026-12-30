@@ -1,0 +1,151 @@
+- type: entity
+  categories: [ HideSpawnMenu ]
+  id: HeroVenatorGrenade
+  name: consecrated grenade
+  description: It is hissing. Stepping away would be wise.
+  components:
+  - type: Clickable
+  - type: Sprite
+    drawdepth: Items
+    sprite: _Pirate/Heroes/Venator/grenade.rsi
+    layers:
+    - state: primed
+  - type: Physics
+    bodyType: Dynamic
+    fixedRotation: false
+  - type: GravityAffected
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 20
+        mask:
+        - ItemMask
+        restitution: 0.6
+        friction: 0.2
+  - type: HeroSummon
+  - type: HeroGrenade
+    fuse: 0.5
+    damage:
+      types:
+        Piercing: 8.75
+    radius: 3.15
+    burnDamage:
+      types:
+        Heat: 1.25
+    burnInterval: 0.5
+    burnDuration: 3.5
+    burnRadius: 3.15
+    healingModifier: 0.7
+    burnEffect: EffectHeroBurning
+    detonateEffect: EffectHeroGrenadeFlash
+    detonateSound:
+      path: /Audio/Effects/explosion_small1.ogg
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  id: EffectHeroGrenadeFlash
+  components:
+  - type: PointLight
+    enabled: true
+    radius: 5
+    energy: 8
+    color: "#ffd27a"
+    netsync: false
+  - type: LightFade
+    duration: 0.5
+  - type: TimedDespawn
+    lifetime: 0.5
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  id: EffectHeroBurning
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    sprite: Mobs/Effects/onfire.rsi
+    layers:
+    - state: Generic_mob_burning
+      shader: unshaded
+  - type: PointLight
+    radius: 2.5
+    energy: 2
+    color: "#ffb84d"
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  id: HeroVenatorTrap
+  name: hexed trap
+  description: Someone left it here for a reason. A bullet would take care of it.
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    noRot: true
+    drawdepth: Items
+    sprite: _Pirate/Heroes/Venator/trap.rsi
+    layers:
+    - state: trap
+    - state: armed
+      shader: unshaded
+      visible: false
+      map: [ "armed" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.HeroTrapVisuals.Armed:
+        armed:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Physics
+    bodyType: Dynamic
+    fixedRotation: true
+  - type: GravityAffected
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        density: 60
+        mask:
+        - ItemMask
+        layer:
+        - BulletImpassable
+        friction: 0.4
+  # Stray bullets fly over it, only shots aimed at the trap hit.
+  - type: RequireProjectileTarget
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/metal_break1.ogg
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: TimedDespawn
+    lifetime: 30
+  - type: HeroSummon
+  - type: HeroTrap
+    armDelay: 0.5
+    radius: 1.4
+    damage:
+      types:
+        Heat: 20
+    rootDuration: 1.25
+    revealDuration: 6
+    armSound:
+      path: /Audio/Weapons/click.ogg
+    springSound:
+      path: /Audio/Effects/snap.ogg

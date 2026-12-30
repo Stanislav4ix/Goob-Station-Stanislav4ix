@@ -1,0 +1,21 @@
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatHeroVenator
+  name: hunter's hat
+  description: A tall hat with a wide brim that keeps the rain, the blood and the stares off your face.
+  components:
+  - type: Sprite
+    sprite: _Pirate/Heroes/Venator/hat.rsi
+  - type: Clothing
+    sprite: _Pirate/Heroes/Venator/hat.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatHeroVenator
+  name: hunter's greatcoat
+  description: A heavy leather coat with a short cape, a crimson waistcoat and a strap of silver stakes.
+  components:
+  - type: Sprite
+    sprite: _Pirate/Heroes/Venator/coat.rsi
+  - type: Clothing
+    sprite: _Pirate/Heroes/Venator/coat.rsi
