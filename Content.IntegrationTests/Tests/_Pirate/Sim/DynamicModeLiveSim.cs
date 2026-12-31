@@ -89,6 +89,8 @@ public sealed class DynamicModeLiveSim
         {
             server.CfgMan.SetCVar(CCVars.GameLobbyEnabled, true);
             server.CfgMan.SetCVar(CCVars.EmergencyShuttleAutoCallTime, 1000);
+            // Dummy clients cannot receive a vote, so the cult never elects its steward.
+            server.CfgMan.SetCVar(Content.Shared._DV.CCVars.DCCVars.CosmicCultStewardVoteDelayTimer, 1_000_000);
             server.CfgMan.SetCVar(CCVars.GameMap, "SalternTP");
             server.CfgMan.SetCVar(CVars.NetTickrate, tps);
         });
@@ -186,7 +188,8 @@ public sealed class DynamicModeLiveSim
                         if (!IsHostile(name) || !ghostRoles.Takeover(ghost, role.Comp.Identifier))
                             continue;
 
-                        takeovers.Add($"{now}:{name}");
+                        if (!takeovers.Exists(t => t.EndsWith(":SpawnPointGhostParadoxClone")) || name != "SpawnPointGhostParadoxClone")
+                            takeovers.Add($"{now}:{name}");
                     }
 
                     if (now % 15 == 0 || now == minutes)

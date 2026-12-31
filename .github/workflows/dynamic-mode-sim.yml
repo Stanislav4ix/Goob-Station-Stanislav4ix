@@ -87,15 +87,15 @@ jobs:
         - { preset: DynamicMode, ready: 23, sec: 1, med: 0, rounds: 15, minutes: 14, n: 1 }
         - { preset: DynamicMode, ready: 23, sec: 2, med: 1, rounds: 15, minutes: 14, n: 1 }
         - { preset: DynamicMode, ready: 23, sec: 5, med: 3, rounds: 15, minutes: 14, n: 1 }
-        - { preset: DynamicMode, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 1 }
-        - { preset: DynamicMode, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 2 }
-        - { preset: DynamicMode, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 3 }
-        - { preset: Blueshift, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 1 }
-        - { preset: Blueshift, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 2 }
-        - { preset: Blueshift, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 3 }
-        - { preset: SecretSalt, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 1 }
-        - { preset: SecretSalt, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 2 }
-        - { preset: SecretSalt, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 3 }
+        - { preset: DynamicMode, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 4 }
+        - { preset: DynamicMode, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 5 }
+        - { preset: DynamicMode, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 6 }
+        - { preset: Blueshift, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 4 }
+        - { preset: Blueshift, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 5 }
+        - { preset: Blueshift, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 6 }
+        - { preset: SecretSalt, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 4 }
+        - { preset: SecretSalt, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 5 }
+        - { preset: SecretSalt, ready: 23, sec: 4, med: 2, rounds: 1, minutes: 120, n: 6 }
     steps:
     - uses: actions/checkout@v4.2.2
     - uses: actions/setup-dotnet@v6.0.0
