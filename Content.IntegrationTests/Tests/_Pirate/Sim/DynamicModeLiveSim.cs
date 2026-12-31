@@ -189,7 +189,7 @@ public sealed class DynamicModeLiveSim
                         takeovers.Add($"{now}:{name}");
                     }
 
-                    if (now % 15 == 0)
+                    if (now % 15 == 0 || now == minutes)
                         snapshots.Add(Snapshot(now));
                 });
             }
