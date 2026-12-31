@@ -82,6 +82,7 @@ public sealed class DynamicModeReviewCheck
             Assert.That(query.MoveNext(out _, out live));
         });
         await check(new Ctx(server, players, live!));
+        await pair.CleanReturnAsync();
     }
 
     private sealed record Ctx(Robust.UnitTesting.RobustIntegrationTest.ServerIntegrationInstance Server,
