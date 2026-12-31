@@ -58,6 +58,13 @@ public sealed class DynamicModeReviewCheck
 
         await server.WaitPost(() =>
         {
+            ticker.RestartRound();
+            ticker.SetGamePreset("DynamicMode");
+        });
+        await server.WaitRunTicks(10);
+
+        await server.WaitPost(() =>
+        {
             for (var i = 0; i < players.Count; i++)
             {
                 var (jobs, antags) = plan(i);
@@ -71,6 +78,7 @@ public sealed class DynamicModeReviewCheck
                 ticker.ToggleReady(players[i], true);
             }
 
+            Assert.That(ticker.PlayerGameStatuses.Values.Count(x => x == PlayerGameStatus.ReadyToPlay), Is.EqualTo(ready));
             ticker.StartRound(true);
         });
         await server.WaitRunTicks(5);
