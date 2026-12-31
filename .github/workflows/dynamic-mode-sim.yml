@@ -1,0 +1,114 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: Dynamic mode live simulation
+
+on:
+  push:
+    branches: [ sim/dynamic-mode ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dynamic-mode-live-simulation
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build test binaries
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Enlarge swap
+        run: |
+          sudo swapoff -a
+          sudo rm -f /mnt/swapfile
+          sudo fallocate -l 12G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+
+      - name: Checkout Master
+        uses: actions/checkout@v4.2.2
+
+      - name: Setup Submodule
+        run: git submodule update --init --recursive
+
+      - name: Pull engine updates
+        uses: space-wizards/submodule-dependency@v0.1.5
+
+      - name: Update Engine Submodules
+        run: git -C RobustToolbox submodule update --init --recursive
+
+      - name: Setup .NET Core
+        uses: actions/setup-dotnet@v4.3.1 # Pirate: fix .NET download redirects
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: ./.github/actions/setup-blood
+
+      - name: Build Blood native cores (linux-x64)
+        run: Tools/native/build_native.sh --rid linux-x64
+
+      # Pirate: one build supplies all eight test groups, including Content.Tests.
+      - name: Install dependencies
+        run: dotnet restore Content.IntegrationTests/Content.IntegrationTests.csproj
+
+      - name: Build Project
+        run: dotnet build Content.IntegrationTests/Content.IntegrationTests.csproj --configuration DebugOpt --no-restore /m
+
+      - name: Bundle test binaries
+        run: tar -cf "$RUNNER_TEMP/test-build.tar" bin/Content.*/*.json bin/Content.IntegrationTests/*.dll bin/Content.IntegrationTests/*.pdb bin/Content.IntegrationTests/runtimes/linux-x64 Tools/native/dist/linux-x64 RobustToolbox/Resources
+
+      - name: Save build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-output
+          path: ${{ runner.temp }}/test-build.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  sim:
+    name: ${{ matrix.preset }} r${{ matrix.ready }} s${{ matrix.sec }} m${{ matrix.med }} t${{ matrix.minutes }} n${{ matrix.n }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        include:
+        - { preset: DynamicMode, ready: 23, sec: 3, med: 2, rounds: 3, minutes: 0, n: 1 }
+        - { preset: DynamicMode, ready: 23, sec: 5, med: 3, rounds: 1, minutes: 120, n: 1 }
+        - { preset: Blueshift, ready: 23, sec: 3, med: 2, rounds: 1, minutes: 30, n: 1 }
+        - { preset: SecretSalt, ready: 23, sec: 3, med: 2, rounds: 2, minutes: 0, n: 1 }
+    steps:
+    - uses: actions/checkout@v4.2.2
+    - uses: actions/setup-dotnet@v6.0.0
+      with:
+        dotnet-version: 10.0.403
+    - uses: actions/download-artifact@v4
+      with:
+        name: build-output
+        path: ${{ runner.temp }}
+    - run: tar -xf "$RUNNER_TEMP/test-build.tar"
+    - name: Simulate
+      env:
+        DOTNET_TieredPGO: 0
+        PVS_CORE_LIB: ${{ github.workspace }}/Tools/native/dist/linux-x64/libpvs_core.so
+        POWER_CORE_LIB: ${{ github.workspace }}/Tools/native/dist/linux-x64/libpower_core.so
+        ATMOS_CORE_LIB: ${{ github.workspace }}/Tools/native/dist/linux-x64/libatmos_core.so
+        PATH_CORE_LIB: ${{ github.workspace }}/Tools/native/dist/linux-x64/libpath_core.so
+        PHYSICS_CORE_LIB: ${{ github.workspace }}/Tools/native/dist/linux-x64/libphysics_core.so
+        SIM_PRESET: ${{ matrix.preset }}
+        SIM_READY: ${{ matrix.ready }}
+        SIM_SEC: ${{ matrix.sec }}
+        SIM_MED: ${{ matrix.med }}
+        SIM_ROUNDS: ${{ matrix.rounds }}
+        SIM_MINUTES: ${{ matrix.minutes }}
+        SIM_OUT: ${{ github.workspace }}/sim.jsonl
+      run: |
+        dotnet test bin/Content.IntegrationTests/Content.IntegrationTests.dll --filter "FullyQualifiedName~DynamicModeLiveSim" --logger "console;verbosity=detailed" -- NUnit.ConsoleOut=0 > run.log 2>&1 || true
+        grep -aE "ERRO|FATL|Exception|Passed|Failed|error" run.log | sort | uniq -c | sort -rn | cut -c1-300 | head -60
+        tail -40 run.log | cut -c1-400
+        cat sim.jsonl
