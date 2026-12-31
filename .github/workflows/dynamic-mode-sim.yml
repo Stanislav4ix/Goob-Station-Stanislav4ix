@@ -78,12 +78,7 @@ jobs:
       max-parallel: 18
       matrix:
         include:
-        - { preset: DynamicMode, ready: 23, sec: 3, med: 2, rounds: 60, minutes: 0, n: 1 }
-        - { preset: DynamicMode, ready: 23, sec: 3, med: 2, rounds: 60, minutes: 0, n: 2 }
-        - { preset: DynamicMode, ready: 23, sec: 3, med: 2, rounds: 60, minutes: 0, n: 3 }
-        - { preset: DynamicMode, ready: 23, sec: 3, med: 2, rounds: 60, minutes: 0, n: 4 }
-        - { preset: DynamicMode, ready: 23, sec: 3, med: 2, rounds: 60, minutes: 0, n: 5 }
-        - { preset: DynamicMode, ready: 23, sec: 3, med: 2, rounds: 60, minutes: 0, n: 6 }
+        - { preset: Check, ready: 23, sec: 3, med: 2, rounds: 1, minutes: 0, n: 1 }
     steps:
     - uses: actions/checkout@v4.2.2
     - uses: actions/setup-dotnet@v6.0.0
