@@ -29,6 +29,8 @@ namespace Content.IntegrationTests.Tests._Pirate.Sim;
 public sealed class DynamicModeReviewCheck
 {
     private static string Info = "";
+    private static List<DynamicAntagEntry>? AllAntags;
+    private static List<DynamicTeamEntry>? AllTeams;
 
     private sealed record Plan(string[] Jobs, string[] Antags);
 
@@ -50,6 +52,10 @@ public sealed class DynamicModeReviewCheck
             server.CfgMan.SetCVar(CVars.NetTickrate, tps);
             Assert.That(server.ProtoMan.Index<EntityPrototype>("DynamicMode")
                 .TryComp<DynamicModeComponent>(out var mode, server.EntMan.ComponentFactory));
+            AllAntags ??= mode!.Antags;
+            AllTeams ??= mode!.Teams;
+            Set(mode!, "Antags", AllAntags);
+            Set(mode!, "Teams", AllTeams);
             tune(mode!);
             ticker.RestartRound();
             ticker.SetGamePreset("DynamicMode");
