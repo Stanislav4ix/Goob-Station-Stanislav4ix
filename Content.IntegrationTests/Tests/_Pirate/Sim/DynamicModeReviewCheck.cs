@@ -43,6 +43,7 @@ public sealed class DynamicModeReviewCheck
         await server.WaitPost(() =>
         {
             server.CfgMan.SetCVar(CCVars.GameLobbyEnabled, true);
+            server.CfgMan.SetCVar(CCVars.VoteEnabled, false);
             server.CfgMan.SetCVar(CCVars.GameMap, "SalternTP");
             server.CfgMan.SetCVar(CVars.NetTickrate, tps);
             Assert.That(server.ProtoMan.Index<EntityPrototype>("DynamicMode")
@@ -228,7 +229,14 @@ public sealed class DynamicModeReviewCheck
                 EntityUid uplink = default;
                 await ctx.Server.WaitPost(() =>
                 {
-                    Assert.That(ctx.Antag(agent), Is.True, ctx.Describe());
+                    var ticker = ctx.Server.System<GameTicker>();
+                    var info = string.Join("; ", ticker.AllPreviousGameRules.Select(r => $"{r.Item1.TotalMinutes:0.0} {r.Item2}"));
+                    var rules = em.AllEntityQueryEnumerator<AntagSelectionComponent, MetaDataComponent>();
+                    while (rules.MoveNext(out var rule, out var sel, out var meta))
+                        info += $"\n{meta.EntityPrototype?.ID} pre={sel.PreSelectedSessions.Values.Sum(v => v.Count)} done={sel.AssignmentComplete} minds={sel.AssignedMinds.Count} active={ticker.IsGameRuleActive(rule)}";
+                    var antags = ctx.Server.System<Content.Server.Antag.AntagSelectionSystem>();
+                    info += $"\npref={antags.ValidAntagPreference(agent, ["Traitor"])} drafted={ctx.Mode.Drafted.Count} later={ctx.Mode.DraftLater} budget={ctx.Mode.Budget} now={ticker.RoundDuration()} level={ticker.RunLevel}";
+                    Assert.That(ctx.Antag(agent), Is.True, info);
                     Assert.That(minds.TryGetMind(agent, out var mind, out _));
                     var query = em.AllEntityQueryEnumerator<StoreContractsComponent>();
                     while (query.MoveNext(out var uid, out var store))
