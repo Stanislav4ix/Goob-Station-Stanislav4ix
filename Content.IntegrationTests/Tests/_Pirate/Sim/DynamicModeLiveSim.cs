@@ -110,7 +110,11 @@ public sealed class DynamicModeLiveSim
         var wall = Stopwatch.StartNew();
         for (var round = 0; round < rounds && wall.Elapsed.TotalMinutes < budgetMinutes; round++)
         {
-            await server.WaitPost(() => ticker.RestartRound());
+            await server.WaitPost(() =>
+            {
+                ticker.RestartRound();
+                ticker.SetGamePreset(preset!);
+            });
             await server.WaitRunTicks(10);
             Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.PreRoundLobby));
 
@@ -128,9 +132,9 @@ public sealed class DynamicModeLiveSim
                 foreach (var session in watchers)
                     SetProfile(session, "Passenger");
 
-                ticker.SetGamePreset(preset!, true);
                 foreach (var session in players)
                     ticker.ToggleReady(session, true);
+                Assert.That(ticker.PlayerGameStatuses.Values.Count(s => s == PlayerGameStatus.ReadyToPlay), Is.EqualTo(ready));
                 ticker.StartRound(true);
             });
             await server.WaitRunTicks(5);
@@ -232,7 +236,7 @@ public sealed class DynamicModeLiveSim
             var threats = new List<string>();
             foreach (var threat in mode.UsedThreats)
                 threats.Add(threat.Id);
-            return new { budget = mode.Budget, team = mode.TeamRound, heavy = mode.HeavyUsed, drafted, threats };
+            return new { budget = mode.Budget, team = mode.TeamRule != null, heavy = mode.HeavyRule != null, later = mode.DraftLater, drafted, threats };
         }
 
         object Snapshot(int minute)
