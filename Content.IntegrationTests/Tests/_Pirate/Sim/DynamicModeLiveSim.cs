@@ -88,7 +88,7 @@ public sealed class DynamicModeLiveSim
         await server.WaitPost(() =>
         {
             server.CfgMan.SetCVar(CCVars.GameLobbyEnabled, true);
-            server.CfgMan.SetCVar(CCVars.VoteEnabled, false);
+            server.CfgMan.SetCVar(CCVars.EmergencyShuttleAutoCallTime, 1000);
             server.CfgMan.SetCVar(CCVars.GameMap, "SalternTP");
             server.CfgMan.SetCVar(CVars.NetTickrate, tps);
         });

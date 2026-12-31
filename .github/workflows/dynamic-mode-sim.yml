@@ -79,6 +79,8 @@ jobs:
       matrix:
         include:
         - { preset: Check, ready: 0, sec: 0, med: 0, rounds: 0, minutes: 0, n: 1 }
+        - { preset: DynamicMode, ready: 23, sec: 5, med: 3, rounds: 1, minutes: 120, n: 1 }
+        - { preset: DynamicMode, ready: 23, sec: 3, med: 2, rounds: 1, minutes: 120, n: 1 }
     steps:
     - uses: actions/checkout@v4.2.2
     - uses: actions/setup-dotnet@v6.0.0
