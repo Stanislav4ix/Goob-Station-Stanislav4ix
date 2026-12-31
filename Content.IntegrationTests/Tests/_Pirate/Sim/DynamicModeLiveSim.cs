@@ -91,11 +91,16 @@ public sealed class DynamicModeLiveSim
             server.CfgMan.SetCVar(CCVars.GameMap, "SalternTP");
             server.CfgMan.SetCVar(CVars.NetTickrate, tps);
         });
+        await server.WaitPost(() => ticker.RestartRound());
+        await server.WaitRunTicks(10);
 
         var players = (await server.AddDummySessions(ready)).ToList();
         var watchers = (await server.AddDummySessions(observers)).ToList();
         var latecomers = (await server.AddDummySessions(late)).ToList();
         await server.WaitRunTicks(10);
+        for (var i = 0; i < 200 && !players.Concat(watchers).Concat(latecomers).All(prefs.HavePreferencesLoaded); i++)
+            await server.WaitRunTicks(5);
+        Assert.That(players.Concat(watchers).Concat(latecomers).All(prefs.HavePreferencesLoaded), "Preferences never loaded.");
 
         var antagIds = server.ProtoMan.EnumeratePrototypes<AntagPrototype>()
             .Where(a => a.SetPreference)
